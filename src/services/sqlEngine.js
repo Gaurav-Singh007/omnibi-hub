@@ -1,5 +1,7 @@
-// In-browser SQL Engine created by Gaurav Singh
-// Parses basic SQL SELECT, WHERE, GROUP BY, ORDER BY, and aggregation functions (SUM, AVG, COUNT, MAX, MIN)
+/**
+ * In-Browser SQL Query Engine for OmniBI Hub
+ * Supports SELECT, FROM, WHERE (with AND / OR multi-conditions), GROUP BY, ORDER BY, LIMIT, aggregations
+ */
 
 export function executeSqlQuery(queryStr, tables) {
   try {
@@ -8,7 +10,6 @@ export function executeSqlQuery(queryStr, tables) {
 
     const q = raw.replace(/\s+/g, " ");
 
-    // Extract table name from FROM clause
     const fromMatch = q.match(/FROM\s+([a-zA-Z0-9_]+)/i);
     if (!fromMatch) {
       return { success: false, error: "Missing 'FROM <table>' clause. Available tables: customers, sales, hr_employees" };
@@ -23,14 +24,14 @@ export function executeSqlQuery(queryStr, tables) {
 
     let rows = [...data];
 
-    // Filter rows based on WHERE clause
+    // Filter rows based on WHERE clause (Supports AND / OR multi-conditions)
     const whereMatch = q.match(/WHERE\s+(.*?)(?:GROUP BY|ORDER BY|LIMIT|$)/i);
     if (whereMatch) {
       const conditionStr = whereMatch[1].trim();
       rows = filterRowsByWhere(rows, conditionStr);
     }
 
-    // Process GROUP BY aggregation or SELECT columns
+    // Process GROUP BY or SELECT columns
     const groupByMatch = q.match(/GROUP BY\s+([a-zA-Z0-9_,\s]+)(?:ORDER BY|LIMIT|$)/i);
     const selectMatch = q.match(/SELECT\s+(.*?)\s+FROM/i);
     const selectFields = selectMatch ? selectMatch[1].trim() : "*";
@@ -80,43 +81,52 @@ export function executeSqlQuery(queryStr, tables) {
 }
 
 function filterRowsByWhere(rows, conditionStr) {
+  // Support AND / OR conditions
+  const isOr = /\s+OR\s+/i.test(conditionStr);
+  const conditionParts = conditionStr.split(/\s+AND\s+|\s+OR\s+/i);
+
   return rows.filter(row => {
-    try {
-      if (conditionStr.includes(">=")) {
-        const [col, val] = conditionStr.split(">=").map(s => s.trim().replace(/['"]/g, ""));
-        return Number(row[col]) >= Number(val);
-      }
-      if (conditionStr.includes("<=")) {
-        const [col, val] = conditionStr.split("<=").map(s => s.trim().replace(/['"]/g, ""));
-        return Number(row[col]) <= Number(val);
-      }
-      if (conditionStr.includes(">")) {
-        const [col, val] = conditionStr.split(">").map(s => s.trim().replace(/['"]/g, ""));
-        return Number(row[col]) > Number(val);
-      }
-      if (conditionStr.includes("<")) {
-        const [col, val] = conditionStr.split("<").map(s => s.trim().replace(/['"]/g, ""));
-        return Number(row[col]) < Number(val);
-      }
-      if (conditionStr.includes("!=") || conditionStr.includes("<>")) {
-        const [col, val] = conditionStr.split(/!=|<>/).map(s => s.trim().replace(/['"]/g, ""));
-        return String(row[col]).toLowerCase() !== String(val).toLowerCase();
-      }
-      if (conditionStr.includes("=")) {
-        const [col, val] = conditionStr.split("=").map(s => s.trim().replace(/['"]/g, ""));
-        return String(row[col]).toLowerCase() === String(val).toLowerCase();
-      }
-      if (/LIKE/i.test(conditionStr)) {
-        const parts = conditionStr.split(/LIKE/i);
-        const col = parts[0].trim();
-        const val = parts[1].trim().replace(/['"%]/g, "").toLowerCase();
-        return String(row[col]).toLowerCase().includes(val);
-      }
-      return true;
-    } catch (e) {
-      return true;
-    }
+    const results = conditionParts.map(cond => evaluateSingleCondition(row, cond.trim()));
+    return isOr ? results.some(Boolean) : results.every(Boolean);
   });
+}
+
+function evaluateSingleCondition(row, conditionStr) {
+  try {
+    if (conditionStr.includes(">=")) {
+      const [col, val] = conditionStr.split(">=").map(s => s.trim().replace(/['"]/g, ""));
+      return Number(row[col]) >= Number(val);
+    }
+    if (conditionStr.includes("<=")) {
+      const [col, val] = conditionStr.split("<=").map(s => s.trim().replace(/['"]/g, ""));
+      return Number(row[col]) <= Number(val);
+    }
+    if (conditionStr.includes(">")) {
+      const [col, val] = conditionStr.split(">").map(s => s.trim().replace(/['"]/g, ""));
+      return Number(row[col]) > Number(val);
+    }
+    if (conditionStr.includes("<")) {
+      const [col, val] = conditionStr.split("<").map(s => s.trim().replace(/['"]/g, ""));
+      return Number(row[col]) < Number(val);
+    }
+    if (conditionStr.includes("!=") || conditionStr.includes("<>")) {
+      const [col, val] = conditionStr.split(/!=|<>/).map(s => s.trim().replace(/['"]/g, ""));
+      return String(row[col]).toLowerCase() !== String(val).toLowerCase();
+    }
+    if (conditionStr.includes("=")) {
+      const [col, val] = conditionStr.split("=").map(s => s.trim().replace(/['"]/g, ""));
+      return String(row[col]).toLowerCase() === String(val).toLowerCase();
+    }
+    if (/LIKE/i.test(conditionStr)) {
+      const parts = conditionStr.split(/LIKE/i);
+      const col = parts[0].trim();
+      const val = parts[1].trim().replace(/['"%]/g, "").toLowerCase();
+      return String(row[col]).toLowerCase().includes(val);
+    }
+    return true;
+  } catch (e) {
+    return true;
+  }
 }
 
 function performGroupBy(rows, groupCols, selectFields) {

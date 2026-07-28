@@ -1,15 +1,63 @@
-// HR Employee Attrition & Retention Dataset
-export const mockHrData = [
-  { id: "EMP-101", name: "David Miller", dept: "Sales", role: "Sales Executive", age: 34, salary: 8500, overtime: "Yes", distanceMiles: 22, workLifeBalance: 1, jobSat: 2, envSat: 2, perfRating: 3, yearsAtCompany: 3, yearsInRole: 1, yearsSincePromotion: 2, attrition: "Yes", riskScore: 88 },
-  { id: "EMP-102", name: "Jennifer Adams", dept: "Research & Development", role: "Senior Scientist", age: 41, salary: 14200, overtime: "No", distanceMiles: 5, workLifeBalance: 3, jobSat: 4, envSat: 4, perfRating: 4, yearsAtCompany: 8, yearsInRole: 5, yearsSincePromotion: 1, attrition: "No", riskScore: 12 },
-  { id: "EMP-103", name: "Marcus Chen", dept: "Engineering", role: "DevOps Lead", age: 29, salary: 11000, overtime: "Yes", distanceMiles: 18, workLifeBalance: 2, jobSat: 2, envSat: 3, perfRating: 3, yearsAtCompany: 2, yearsInRole: 2, yearsSincePromotion: 2, attrition: "Yes", riskScore: 79 },
-  { id: "EMP-104", name: "Samantha Taylor", dept: "Human Resources", role: "HR Business Partner", age: 38, salary: 9200, overtime: "No", distanceMiles: 8, workLifeBalance: 4, jobSat: 4, envSat: 3, perfRating: 3, yearsAtCompany: 6, yearsInRole: 4, yearsSincePromotion: 3, attrition: "No", riskScore: 18 },
-  { id: "EMP-105", name: "Robert Kowalski", dept: "Engineering", role: "Frontend Architect", age: 31, salary: 12500, overtime: "Yes", distanceMiles: 25, workLifeBalance: 1, jobSat: 1, envSat: 2, perfRating: 4, yearsAtCompany: 4, yearsInRole: 2, yearsSincePromotion: 4, attrition: "Yes", riskScore: 92 },
-  { id: "EMP-106", name: "Elena Rostova", dept: "Finance", role: "Financial Analyst", age: 27, salary: 6800, overtime: "No", distanceMiles: 4, workLifeBalance: 3, jobSat: 3, envSat: 4, perfRating: 3, yearsAtCompany: 2, yearsInRole: 2, yearsSincePromotion: 1, attrition: "No", riskScore: 22 },
-  { id: "EMP-107", name: "James Thorne", dept: "Sales", role: "Sales Director", age: 48, salary: 19500, overtime: "No", distanceMiles: 12, workLifeBalance: 3, jobSat: 4, envSat: 4, perfRating: 4, yearsAtCompany: 12, yearsInRole: 6, yearsSincePromotion: 2, attrition: "No", riskScore: 8 },
-  { id: "EMP-108", name: "Priya Patel", dept: "Research & Development", role: "Data Scientist", age: 33, salary: 13000, overtime: "Yes", distanceMiles: 15, workLifeBalance: 2, jobSat: 2, envSat: 2, perfRating: 3, yearsAtCompany: 3, yearsInRole: 3, yearsSincePromotion: 3, attrition: "Yes", riskScore: 74 },
-  { id: "EMP-109", name: "Alexandre Dubois", dept: "Operations", role: "Logistics Manager", age: 45, salary: 11500, overtime: "No", distanceMiles: 7, workLifeBalance: 3, jobSat: 3, envSat: 3, perfRating: 3, yearsAtCompany: 9, yearsInRole: 5, yearsSincePromotion: 4, attrition: "No", riskScore: 25 },
-  { id: "EMP-110", name: "Chloe Bennett", dept: "Engineering", role: "QA Lead", age: 30, salary: 9800, overtime: "Yes", distanceMiles: 28, workLifeBalance: 1, jobSat: 2, envSat: 1, perfRating: 3, yearsAtCompany: 2, yearsInRole: 1, yearsSincePromotion: 2, attrition: "Yes", riskScore: 85 },
-  { id: "EMP-111", name: "Tariq Mansoor", dept: "Sales", role: "Account Executive", age: 36, salary: 8900, overtime: "Yes", distanceMiles: 20, workLifeBalance: 2, jobSat: 2, envSat: 3, perfRating: 3, yearsAtCompany: 4, yearsInRole: 2, yearsSincePromotion: 3, attrition: "Yes", riskScore: 76 },
-  { id: "EMP-112", name: "Hannah Schmidt", dept: "Finance", role: "Senior Accountant", age: 42, salary: 11800, overtime: "No", distanceMiles: 9, workLifeBalance: 4, jobSat: 4, envSat: 4, perfRating: 4, yearsAtCompany: 7, yearsInRole: 4, yearsSincePromotion: 1, attrition: "No", riskScore: 10 }
+// HR Employee Attrition & Retention Dataset (200 Employee Records)
+
+const depts = ["Sales", "Research & Development", "Engineering", "Human Resources", "Finance", "Operations"];
+const roles = [
+  "Sales Executive", "Senior Scientist", "DevOps Lead", "HR Business Partner",
+  "Frontend Architect", "Financial Analyst", "Sales Director", "Data Scientist",
+  "Logistics Manager", "QA Lead", "Account Executive", "Senior Accountant"
 ];
+
+function generateHrData(count = 200) {
+  const firstNames = ["David", "Jennifer", "Marcus", "Samantha", "Robert", "Elena", "James", "Priya", "Alexandre", "Chloe", "Tariq", "Hannah"];
+  const lastNames = ["Miller", "Adams", "Chen", "Taylor", "Kowalski", "Rostova", "Thorne", "Patel", "Dubois", "Bennett", "Mansoor", "Schmidt"];
+
+  const list = [];
+  for (let i = 1; i <= count; i++) {
+    const fn = firstNames[i % firstNames.length];
+    const ln = lastNames[(i * 3) % lastNames.length];
+    const name = `${fn} ${ln} #${i}`;
+
+    const overtime = i % 3 === 0 ? "Yes" : "No";
+    const salary = Math.floor(5500 + ((i * 311) % 15000));
+    const distanceMiles = Math.floor(2 + ((i * 7) % 35));
+    const workLifeBalance = (i % 4) + 1;
+    const jobSat = ((i * 2) % 4) + 1;
+    const envSat = ((i * 3) % 4) + 1;
+    const yearsAtCompany = Math.floor(1 + ((i * 2) % 15));
+    const yearsSincePromotion = Math.floor((i % 6));
+
+    // Calculate attrition based on overtime, salary, distance
+    let attrition = "No";
+    let riskScore = 15;
+    if (overtime === "Yes") riskScore += 30;
+    if (workLifeBalance === 1) riskScore += 25;
+    if (salary < 7500) riskScore += 20;
+    if (distanceMiles > 18) riskScore += 15;
+
+    if (riskScore >= 65) attrition = "Yes";
+
+    list.push({
+      id: `EMP-${100 + i}`,
+      name,
+      dept: depts[i % depts.length],
+      role: roles[i % roles.length],
+      age: 24 + (i % 30),
+      salary,
+      overtime,
+      distanceMiles,
+      workLifeBalance,
+      jobSat,
+      envSat,
+      perfRating: 3 + (i % 2),
+      yearsAtCompany,
+      yearsInRole: Math.min(yearsAtCompany, 1 + (i % 5)),
+      yearsSincePromotion,
+      attrition,
+      riskScore: Math.min(riskScore, 95)
+    });
+  }
+
+  return list;
+}
+
+export const mockHrData = generateHrData(200);

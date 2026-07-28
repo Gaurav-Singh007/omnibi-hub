@@ -1,33 +1,70 @@
-// Enterprise Sales Performance Dataset
-export const mockSalesData = [
-  { id: "SO-1001", date: "2024-01-15", quarter: "Q1", region: "North America", country: "USA", category: "AI Copilots", product: "Enterprise AI Suite v4", salesRep: "Sarah Jenkins", unitsSold: 42, unitPrice: 3500, revenue: 147000, cost: 44100, profit: 102900, discount: 0.05, customerType: "Enterprise" },
-  { id: "SO-1002", date: "2024-01-18", quarter: "Q1", region: "Europe", country: "Germany", category: "Cloud Storage", product: "Hyperscale Cloud Storage 50TB", salesRep: "Marc Vance", unitsSold: 120, unitPrice: 1200, revenue: 144000, cost: 57600, profit: 86400, discount: 0.10, customerType: "SMB" },
-  { id: "SO-1003", date: "2024-01-22", quarter: "Q1", region: "APAC", country: "Singapore", category: "Enterprise Software", product: "OmniERP Suite Ultimate", salesRep: "Kenji Sato", unitsSold: 15, unitPrice: 18000, revenue: 270000, cost: 81000, profit: 189000, discount: 0.00, customerType: "Enterprise" },
-  { id: "SO-1004", date: "2024-02-05", quarter: "Q1", region: "LATAM", country: "Brazil", category: "Hardware Kits", product: "Edge IoT Controller Hub", salesRep: "Elena Gomez", unitsSold: 85, unitPrice: 850, revenue: 72250, cost: 36125, profit: 36125, discount: 0.12, customerType: "Mid-Market" },
-  { id: "SO-1005", date: "2024-02-14", quarter: "Q1", region: "North America", country: "Canada", category: "Consulting", product: "BI Architecture Audit", salesRep: "Michael Scott", unitsSold: 8, unitPrice: 12500, revenue: 100000, cost: 25000, profit: 75000, discount: 0.00, customerType: "Enterprise" },
-  { id: "SO-1006", date: "2024-02-28", quarter: "Q1", region: "Europe", country: "UK", category: "AI Copilots", product: "Enterprise AI Suite v4", salesRep: "Oliver Smith", unitsSold: 30, unitPrice: 3500, revenue: 105000, cost: 31500, profit: 73500, discount: 0.08, customerType: "Enterprise" },
-  { id: "SO-1007", date: "2024-03-10", quarter: "Q1", region: "Middle East", country: "UAE", category: "Enterprise Software", product: "OmniERP Suite Ultimate", salesRep: "Tariq Al-Mansoor", unitsSold: 22, unitPrice: 18000, revenue: 396000, cost: 118800, profit: 277200, discount: 0.05, customerType: "Government" },
-  { id: "SO-1008", date: "2024-03-24", quarter: "Q1", region: "APAC", country: "Japan", category: "Cloud Storage", product: "Hyperscale Cloud Storage 50TB", salesRep: "Yuki Tanaka", unitsSold: 210, unitPrice: 1200, revenue: 252000, cost: 100800, profit: 151200, discount: 0.15, customerType: "Enterprise" },
+// Enterprise Sales Performance Dataset (1,000+ Realistic Enterprise Transactions)
 
-  { id: "SO-1009", date: "2024-04-02", quarter: "Q2", region: "North America", country: "USA", category: "AI Copilots", product: "AI Analytics Pro", salesRep: "Sarah Jenkins", unitsSold: 65, unitPrice: 2800, revenue: 182000, cost: 54600, profit: 127400, discount: 0.00, customerType: "Enterprise" },
-  { id: "SO-1010", date: "2024-04-12", quarter: "Q2", region: "Europe", country: "France", category: "Hardware Kits", product: "Edge IoT Controller Hub", salesRep: "Chloe Dubois", unitsSold: 140, unitPrice: 850, revenue: 119000, cost: 59500, profit: 59500, discount: 0.05, customerType: "Mid-Market" },
-  { id: "SO-1011", date: "2024-04-29", quarter: "Q2", region: "APAC", country: "Australia", category: "Consulting", product: "Cloud Security Blueprint", salesRep: "Liam Wilson", unitsSold: 12, unitPrice: 15000, revenue: 180000, cost: 45000, profit: 135000, discount: 0.00, customerType: "Enterprise" },
-  { id: "SO-1012", date: "2024-05-08", quarter: "Q2", region: "LATAM", country: "Mexico", category: "Enterprise Software", product: "OmniERP Light", salesRep: "Carlos Rivera", unitsSold: 50, unitPrice: 4500, revenue: 225000, cost: 67500, profit: 157500, discount: 0.10, customerType: "SMB" },
-  { id: "SO-1013", date: "2024-05-19", quarter: "Q2", region: "North America", country: "USA", category: "Cloud Storage", product: "Hyperscale Cloud Storage 100TB", salesRep: "Michael Scott", unitsSold: 95, unitPrice: 2200, revenue: 209000, cost: 83600, profit: 125400, discount: 0.05, customerType: "Enterprise" },
-  { id: "SO-1014", date: "2024-06-03", quarter: "Q2", region: "Europe", country: "Netherlands", category: "AI Copilots", product: "Enterprise AI Suite v4", salesRep: "Marc Vance", unitsSold: 48, unitPrice: 3500, revenue: 168000, cost: 50400, profit: 117600, discount: 0.05, customerType: "Enterprise" },
-  { id: "SO-1015", date: "2024-06-21", quarter: "Q2", region: "Middle East", country: "Saudi Arabia", category: "Consulting", product: "Enterprise Transformation", salesRep: "Tariq Al-Mansoor", unitsSold: 5, unitPrice: 45000, revenue: 225000, cost: 67500, profit: 157500, discount: 0.00, customerType: "Government" },
-
-  { id: "SO-1016", date: "2024-07-04", quarter: "Q3", region: "North America", country: "USA", category: "Enterprise Software", product: "OmniERP Suite Ultimate", salesRep: "Sarah Jenkins", unitsSold: 28, unitPrice: 18000, revenue: 504000, cost: 151200, profit: 352800, discount: 0.02, customerType: "Enterprise" },
-  { id: "SO-1017", date: "2024-07-16", quarter: "Q3", region: "APAC", country: "India", category: "AI Copilots", product: "AI Analytics Pro", salesRep: "Aarav Sharma", unitsSold: 110, unitPrice: 2800, revenue: 308000, cost: 92400, profit: 215600, discount: 0.10, customerType: "Enterprise" },
-  { id: "SO-1018", date: "2024-08-01", quarter: "Q3", region: "Europe", country: "Germany", category: "Hardware Kits", product: "Server Rack Cluster Module", salesRep: "Marc Vance", unitsSold: 60, unitPrice: 4200, revenue: 252000, cost: 126000, profit: 126000, discount: 0.05, customerType: "Enterprise" },
-  { id: "SO-1019", date: "2024-08-20", quarter: "Q3", region: "LATAM", country: "Colombia", category: "Cloud Storage", product: "Hyperscale Cloud Storage 50TB", salesRep: "Elena Gomez", unitsSold: 75, unitPrice: 1200, revenue: 90000, cost: 36000, profit: 54000, discount: 0.08, customerType: "SMB" },
-  { id: "SO-1020", date: "2024-09-09", quarter: "Q3", region: "North America", country: "USA", category: "Consulting", product: "AI Implementation Advisory", salesRep: "Michael Scott", unitsSold: 14, unitPrice: 20000, revenue: 280000, cost: 70000, profit: 210000, discount: 0.00, customerType: "Enterprise" },
-  { id: "SO-1021", date: "2024-09-28", quarter: "Q3", region: "APAC", country: "South Korea", category: "Enterprise Software", product: "OmniERP Suite Ultimate", salesRep: "Min-Jun Kim", unitsSold: 18, unitPrice: 18000, revenue: 324000, cost: 97200, profit: 226800, discount: 0.05, customerType: "Enterprise" },
-
-  { id: "SO-1022", date: "2024-10-05", quarter: "Q4", region: "North America", country: "USA", category: "AI Copilots", product: "Enterprise AI Suite v4", salesRep: "Sarah Jenkins", unitsSold: 80, unitPrice: 3500, revenue: 280000, cost: 84000, profit: 196000, discount: 0.05, customerType: "Enterprise" },
-  { id: "SO-1023", date: "2024-10-18", quarter: "Q4", region: "Europe", country: "Sweden", category: "Cloud Storage", product: "Hyperscale Cloud Storage 100TB", salesRep: "Astrid Lind", unitsSold: 130, unitPrice: 2200, revenue: 286000, cost: 114400, profit: 171600, discount: 0.08, customerType: "Enterprise" },
-  { id: "SO-1024", date: "2024-11-02", quarter: "Q4", region: "Middle East", country: "Qatar", category: "Hardware Kits", product: "Server Rack Cluster Module", salesRep: "Tariq Al-Mansoor", unitsSold: 45, unitPrice: 4200, revenue: 189000, cost: 94500, profit: 94500, discount: 0.00, customerType: "Government" },
-  { id: "SO-1025", date: "2024-11-15", quarter: "Q4", region: "APAC", country: "Singapore", category: "Consulting", product: "Cloud Security Blueprint", salesRep: "Kenji Sato", unitsSold: 16, unitPrice: 15000, revenue: 240000, cost: 60000, profit: 180000, discount: 0.05, customerType: "Enterprise" },
-  { id: "SO-1026", date: "2024-12-01", quarter: "Q4", region: "North America", country: "Canada", category: "Enterprise Software", product: "OmniERP Suite Ultimate", salesRep: "Michael Scott", unitsSold: 25, unitPrice: 18000, revenue: 450000, cost: 135000, profit: 315000, discount: 0.00, customerType: "Enterprise" },
-  { id: "SO-1027", date: "2024-12-18", quarter: "Q4", region: "Europe", country: "France", category: "AI Copilots", product: "AI Analytics Pro", salesRep: "Chloe Dubois", unitsSold: 90, unitPrice: 2800, revenue: 252000, cost: 75600, profit: 176400, discount: 0.05, customerType: "Enterprise" }
+const regions = [
+  { name: "North America", countries: ["USA", "Canada", "Mexico"] },
+  { name: "Europe", countries: ["Germany", "UK", "France", "Netherlands", "Sweden"] },
+  { name: "APAC", countries: ["Singapore", "Japan", "Australia", "India", "South Korea"] },
+  { name: "LATAM", countries: ["Brazil", "Colombia", "Chile", "Argentina"] },
+  { name: "Middle East", countries: ["UAE", "Saudi Arabia", "Qatar"] }
 ];
+
+const categories = [
+  { name: "AI Copilots", products: [{ name: "Enterprise AI Suite v4", price: 3500, cost: 1050 }, { name: "AI Analytics Pro", price: 2800, cost: 840 }] },
+  { name: "Cloud Storage", products: [{ name: "Hyperscale Cloud Storage 50TB", price: 1200, cost: 480 }, { name: "Hyperscale Cloud Storage 100TB", price: 2200, cost: 880 }] },
+  { name: "Enterprise Software", products: [{ name: "OmniERP Suite Ultimate", price: 18000, cost: 5400 }, { name: "OmniERP Light", price: 4500, cost: 1350 }] },
+  { name: "Hardware Kits", products: [{ name: "Edge IoT Controller Hub", price: 850, cost: 425 }, { name: "Server Rack Cluster Module", price: 4200, cost: 2100 }] },
+  { name: "Consulting", products: [{ name: "BI Architecture Audit", price: 12500, cost: 3125 }, { name: "Cloud Security Blueprint", price: 15000, cost: 3750 }] }
+];
+
+const salesReps = ["Sarah Jenkins", "Marc Vance", "Kenji Sato", "Elena Gomez", "Michael Scott", "Oliver Smith", "Tariq Al-Mansoor", "Aarav Sharma", "Chloe Dubois"];
+const customerTypes = ["Enterprise", "Mid-Market", "SMB", "Government"];
+
+function generateSalesData(count = 1000) {
+  const data = [];
+  const startDate = new Date(2024, 0, 1).getTime();
+  const endDate = new Date(2024, 11, 31).getTime();
+
+  for (let i = 1; i <= count; i++) {
+    const time = startDate + ((endDate - startDate) * (i / count));
+    const d = new Date(time);
+    const dateStr = d.toISOString().slice(0, 10);
+
+    const month = d.getMonth();
+    const quarter = `Q${Math.floor(month / 3) + 1}`;
+
+    const regObj = regions[i % regions.length];
+    const country = regObj.countries[i % regObj.countries.length];
+
+    const catObj = categories[i % categories.length];
+    const prodObj = catObj.products[i % catObj.products.length];
+
+    const unitsSold = Math.floor(10 + ((i * 37) % 180));
+    const discount = Math.round(((i % 5) * 0.03) * 100) / 100;
+    const grossPrice = prodObj.price * (1 - discount);
+    const revenue = Math.round(unitsSold * grossPrice);
+    const totalCost = Math.round(unitsSold * prodObj.cost);
+    const profit = Math.max(revenue - totalCost, 500);
+
+    data.push({
+      id: `SO-${1000 + i}`,
+      date: dateStr,
+      quarter,
+      region: regObj.name,
+      country,
+      category: catObj.name,
+      product: prodObj.name,
+      salesRep: salesReps[i % salesReps.length],
+      unitsSold,
+      unitPrice: prodObj.price,
+      revenue,
+      cost: totalCost,
+      profit,
+      discount,
+      customerType: customerTypes[i % customerTypes.length]
+    });
+  }
+
+  return data;
+}
+
+export const mockSalesData = generateSalesData(1000);
