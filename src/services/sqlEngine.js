@@ -1,39 +1,36 @@
-/**
- * In-Browser SQL Query Engine for OmniBI Hub
- * Supports SELECT, FROM, WHERE, GROUP BY, ORDER BY, LIMIT, aggregations (SUM, AVG, COUNT, MAX, MIN)
- */
+// In-browser SQL Engine created by Gaurav Singh
+// Parses basic SQL SELECT, WHERE, GROUP BY, ORDER BY, and aggregation functions (SUM, AVG, COUNT, MAX, MIN)
 
 export function executeSqlQuery(queryStr, tables) {
   try {
     const raw = queryStr.trim();
-    if (!raw) return { success: false, error: "Empty query string provided." };
+    if (!raw) return { success: false, error: "Please enter a valid SQL query." };
 
-    // Clean query string
     const q = raw.replace(/\s+/g, " ");
 
-    // Determine target table
+    // Extract table name from FROM clause
     const fromMatch = q.match(/FROM\s+([a-zA-Z0-9_]+)/i);
     if (!fromMatch) {
-      return { success: false, error: "SQL Syntax Error: Missing 'FROM <table>' clause. Available tables: customers, sales, hr_employees." };
+      return { success: false, error: "Missing 'FROM <table>' clause. Available tables: customers, sales, hr_employees" };
     }
 
     const tableName = fromMatch[1].toLowerCase();
     let data = tables[tableName];
 
     if (!data) {
-      return { success: false, error: `Table '${tableName}' not found. Available tables: ${Object.keys(tables).join(", ")}` };
+      return { success: false, error: `Table '${tableName}' not found. Try: customers, sales, hr_employees` };
     }
 
     let rows = [...data];
 
-    // Handle WHERE clause (basic condition filtering)
+    // Filter rows based on WHERE clause
     const whereMatch = q.match(/WHERE\s+(.*?)(?:GROUP BY|ORDER BY|LIMIT|$)/i);
     if (whereMatch) {
       const conditionStr = whereMatch[1].trim();
       rows = filterRowsByWhere(rows, conditionStr);
     }
 
-    // Handle GROUP BY clause
+    // Process GROUP BY aggregation or SELECT columns
     const groupByMatch = q.match(/GROUP BY\s+([a-zA-Z0-9_,\s]+)(?:ORDER BY|LIMIT|$)/i);
     const selectMatch = q.match(/SELECT\s+(.*?)\s+FROM/i);
     const selectFields = selectMatch ? selectMatch[1].trim() : "*";
@@ -45,7 +42,7 @@ export function executeSqlQuery(queryStr, tables) {
       rows = projectSelectFields(rows, selectFields);
     }
 
-    // Handle ORDER BY clause
+    // Sort rows by ORDER BY
     const orderByMatch = q.match(/ORDER BY\s+([a-zA-Z0-9_]+)(?:\s+(ASC|DESC))?/i);
     if (orderByMatch) {
       const col = orderByMatch[1].trim();
@@ -61,7 +58,7 @@ export function executeSqlQuery(queryStr, tables) {
       });
     }
 
-    // Handle LIMIT clause
+    // Limit returned rows
     const limitMatch = q.match(/LIMIT\s+(\d+)/i);
     if (limitMatch) {
       const limitVal = parseInt(limitMatch[1], 10);
@@ -78,12 +75,11 @@ export function executeSqlQuery(queryStr, tables) {
       executedQuery: raw
     };
   } catch (err) {
-    return { success: false, error: `Execution Error: ${err.message}` };
+    return { success: false, error: `Query Execution Error: ${err.message}` };
   }
 }
 
 function filterRowsByWhere(rows, conditionStr) {
-  // Supports basic operators: =, !=, >, <, >=, <=, LIKE
   return rows.filter(row => {
     try {
       if (conditionStr.includes(">=")) {
@@ -140,7 +136,6 @@ function performGroupBy(rows, groupCols, selectFields) {
     const first = groupRows[0];
 
     fields.forEach(field => {
-      // Aggregation checks: SUM(col), AVG(col), COUNT(*), MAX(col), MIN(col)
       const sumMatch = field.match(/SUM\((.*?)\)/i);
       const avgMatch = field.match(/AVG\((.*?)\)/i);
       const countMatch = field.match(/COUNT\((.*?)\)/i);
@@ -169,7 +164,6 @@ function performGroupBy(rows, groupCols, selectFields) {
         const alias = field.includes(" AS ") ? field.split(/AS/i)[1].trim() : `MIN_${col}`;
         out[alias] = Math.min(...groupRows.map(r => Number(r[col]) || 0));
       } else {
-        // Standard column
         const colName = field.includes(" AS ") ? field.split(/AS/i)[0].trim() : field;
         out[field] = first[colName] !== undefined ? first[colName] : key;
       }
