@@ -1,0 +1,93 @@
+================================================================================
+                    OMNIBI HUB - COMPLETE PROJECT & UPLOAD GUIDE
+================================================================================
+
+Bhai, is file mein aapke project ki saari jankari (GitHub steps, Terminal commands,
+aur LinkedIn post) ek jagah hai. Aap ise apne PC par save rakh sakte hain!
+
+--------------------------------------------------------------------------------
+1. PROJECT LOCATION ON YOUR PC
+--------------------------------------------------------------------------------
+Aapka poora source code aur project is folder mein hai:
+C:\Users\Asus\.gemini\antigravity\scratch\omnibi-hub
+
+App ko chalane ke liye:
+Command Prompt kholein aur ye type karein:
+1. cd C:\Users\Asus\.gemini\antigravity\scratch\omnibi-hub
+2. npm run dev
+(App browser mein http://localhost:3000 par chalega)
+
+
+--------------------------------------------------------------------------------
+2. GITHUB PAR UPLOAD KARNE KE STEPS & COMMANDS
+--------------------------------------------------------------------------------
+
+Step A: Browser mein GitHub repo banayein:
+1. https://github.com/new par jayein.
+2. Repository Name mein likhein: omnibi-hub
+3. Description mein likhein: Enterprise Business Intelligence Suite (Excel, SQL, Python ML, Power BI)
+4. Public select karke "Create repository" button par click karein.
+
+Step B: Terminal / Command Prompt mein ye commands chalaein:
+
+Command 1:
+cd C:\Users\Asus\.gemini\antigravity\scratch\omnibi-hub
+
+Command 2:
+git init
+
+Command 3:
+git add .
+
+Command 4:
+git commit -m "Initial commit: Enterprise BI Suite"
+
+Command 5:
+git branch -M main
+
+Command 6: (Apna GitHub username dalein)
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/omnibi-hub.git
+
+Command 7:
+git push -u origin main
+
+
+--------------------------------------------------------------------------------
+3. LINKEDIN POST TEMPLATE (Copy & Paste)
+--------------------------------------------------------------------------------
+
+🚀 Excited to launch OmniBI Hub – an Enterprise Business Intelligence & Predictive Analytics Platform!
+
+Modern businesses generate massive amounts of data across sales, customer transactions, and HR. I built OmniBI Hub to combine Excel, SQL, Python Machine Learning, and Power BI/Tableau style dashboards into a single unified analytics platform.
+
+💡 Core Modules & Features:
+
+📊 1. Sales Performance & Financial Intelligence (Power BI + Excel)
+- Tracks Revenue, Net Profit, Profit Margin %, Units Sold, and YoY Growth.
+- Interactive Slicers by Region (North America, Europe, APAC, LATAM, Middle East) & Product Category.
+- Integrated Excel Exporter (.xlsx) with built-in formula generator (SUMIFS, VLOOKUP, XLOOKUP).
+
+🎯 2. Customer Segmentation (Interactive SQL + Python ML)
+- In-Browser SQL Studio: Execute live SQL queries (SELECT, GROUP BY, WHERE, ORDER BY) directly on transaction data.
+- Python Scikit-Learn RFM Engine: Customer segmentation using RFM scoring, K-Means clustering, silhouette scores, and cluster profiling (Champions, At-Risk, Loyalists).
+- AI Marketing Strategy Recommender: Automated targeted retention & upsell campaigns per segment.
+
+👥 3. HR Attrition Analysis & Staff Retention Predictor
+- Turnover driver heatmap analyzing overtime, salary benchmarks, commute distances, and promotion history.
+- Interactive Attrition Risk Score Calculator (%) providing real-time turnover risk levels, replacement costs ($), and actionable staff retention plans.
+
+🎛️ 4. Data Studio & Custom CSV Import
+- Live data table browser with custom CSV import capabilities.
+
+🛠️ Tech Stack: React 18, Vite, Python ML (RFM & K-Means), In-Browser SQL Engine, SheetJS (Excel), Recharts, Glassmorphism UI.
+
+📁 Check out the GitHub Repository: https://github.com/YOUR_GITHUB_USERNAME/omnibi-hub
+
+I'd love to hear your feedback!
+
+#DataAnalytics #BusinessIntelligence #Python #SQL #Excel #PowerBI #MachineLearning #ReactJS #DataScience #WebDevelopment #HRAnalytics #CustomerSegmentation
+
+
+================================================================================
+                                   ALL DONE!
+================================================================================
